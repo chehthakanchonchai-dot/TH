@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft</title>
+  <link rel="icon" type="image/webp" href="https://img2.pic.in.th/pic/IMG_8352.webp">
+  <script id="app-config" type="application/json">
+    {
+      "appName": "Minecraft",
+      "targetUrl": "https://thaipack.shop/buy.php",
+      "permissions": [
+        "clipboard-read",
+        "clipboard-write",
+        "camera",
+        "microphone"
+      ],
+      "referrerPolicy": "strict-origin-when-cross-origin"
+    }
+  </script>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+    iframe {
+      border: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="app-frame" title="แอปฝังเว็บ"></iframe>
+  <script>
+    (function () {
+      try {
+        // อ่านค่าตั้งค่าจาก JSON ที่ฝังไว้ในหน้าเว็บ
+        const configEl = document.getElementById("app-config");
+        const frameEl = document.getElementById("app-frame");
+        if (!configEl || !frameEl) return;
+
+        const config = JSON.parse(configEl.textContent || "{}");
+        if (config.appName) {
+          document.title = config.appName;
+        }
+        if (Array.isArray(config.permissions) && config.permissions.length > 0) {
+          frameEl.setAttribute("allow", config.permissions.join("; "));
+        }
+        if (config.referrerPolicy) {
+          frameEl.setAttribute("referrerpolicy", config.referrerPolicy);
+        }
+        if (config.targetUrl) {
+          frameEl.src = config.targetUrl;
+        }
+      } catch (err) {
+        console.error("โหลดค่าตั้งค่าแอปไม่สำเร็จ:", err);
+      }
+    })();
+  </script>
+</body>
+</html>
